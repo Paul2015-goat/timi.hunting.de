@@ -1,0 +1,50 @@
+function createLevel(){
+ enemies=[];
+ bullets=[];
+ enemyBullets=[];
+ powerups=[];
+ boss=null;
+ levelChanging=false;
+
+ if(level%3===0){
+  const rank=Math.floor(level/3);
+
+  boss={
+   x:300,
+   y:70,
+   w:200,
+   h:110,
+
+   // Jeder neue Boss bekommt mehr Leben.
+   hp:18+rank*12,
+   maxHp:18+rank*12,
+
+   dir:1,
+
+   // Bewegung und Angriffe werden stärker.
+   speed:0.7+rank*0.18,
+   shootDelay:Math.max(25,120-rank*12),
+   bulletSpeed:2.2+rank*0.3,
+
+   shootTimer:0,
+   rank:rank
+  };
+
+ }else{
+  const count=Math.min(5+level*2,35);
+
+  for(let i=0;i<count;i++){
+   enemies.push({
+    x:45+(i%8)*90,
+    y:50+Math.floor(i/8)*65,
+    w:38,
+    h:30,
+    type:i%3,
+    dir:1,
+    speed:1+level*.12
+   });
+  }
+ }
+
+ updateHud();
+}
